@@ -1,0 +1,71 @@
+@use "../global"as *;
+
+.p-closing {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  margin-bottom: rem(-16);
+}
+
+.p-closing__bg {
+  position: relative;
+  z-index: 2;
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// キャッチコピーは画像中央付近・中央揃え（位置は top で調整）
+.p-closing__inner {
+  position: absolute;
+  z-index: 3;
+  left: rem(16);
+  right: rem(16);
+  top: 26%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.p-closing__heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 900;
+  font-size: rem(24);
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: $text-color;
+  font-feature-settings: "palt";
+}
+
+.p-closing__line {
+  display: block;
+}
+
+// マーカー風の黄帯（.p-benefits__bubble-u に近い「文字の下に乗る」見え方）
+.p-closing__mark {
+  position: relative;
+  display: inline;
+  z-index: 0;
+  padding-inline: rem(1);
+  font-size: rem(34);
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 0.42em;
+    background-color: $key-color;
+  }
+}

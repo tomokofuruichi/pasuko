@@ -1,0 +1,199 @@
+@use "../global"as *;
+
+// Benefit：黄色シェイプ画像＋HTMLテキストの吹き出し、ターゲット下端とまたがせる
+.p-benefits {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.p-benefits__intro {
+  margin-top: rem(-60);
+}
+
+.p-benefits__bubble {
+  position: absolute;
+  top: rem(-96);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: rem(315);
+}
+
+.p-benefits__bubble-shape {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 #{rem(4)} #{rem(12)} rgba(35, 69, 166, 0.12));
+}
+
+.p-benefits__bubble-text {
+  position: absolute;
+  left: 50%;
+  top: rem(4);
+  transform: translateX(-50%);
+  // box-sizing: border-box;
+  width: 100%;
+  // max-width: rem(204);
+  padding: rem(18) rem(40);
+  text-align: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(50);
+    left: rem(50);
+    width: rem(35);
+    height: rem(35);
+    background-image: url("../img/target03.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    z-index: 0;
+  }
+}
+
+.p-benefits__bubble-line {
+  font-weight: 700;
+  font-size: rem(22);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: $text-color;
+}
+
+
+// マーカー風：白帯を文字の背後に置き、高さ・位置でグリフ下半にかぶせる（border-bottom より「乗る」見え方）
+.p-benefits__bubble-u {
+  position: relative;
+  display: inline;
+  z-index: 0;
+  font-size: rem(34);
+  font-weight: 900;
+  line-height: 1.2;
+  font-feature-settings: "palt";
+  letter-spacing: 0.01em;
+  color: $text-color;
+  padding-inline: rem(2);
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: rem(0);
+    right: rem(0);
+    bottom: 0.08em;
+    height: 0.35em;
+    background-color: #fff;
+  }
+}
+
+// --- 見出し「パスコの仲間になると」---
+.p-benefits__head {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding-top: rem(85);
+  padding-bottom: rem(48);
+  padding-inline: rem(20);
+  background-color: #2345A6;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: rem(20);
+    right: rem(20);
+    height: rem(1);
+    background-image: url("../img/benefits_bar.webp");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    pointer-events: none;
+  }
+}
+
+.p-benefits__title {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: rem(32);
+  line-height: 1.46;
+  text-align: center;
+  letter-spacing: 0.02em;
+  padding-bottom: rem(10);
+}
+
+.p-benefits__title-part {
+  color: #fff;
+}
+
+.p-benefits__title-accent {
+  color: $key-color;
+}
+
+// --- 本文エリア（Benefit BG 画像を背面に）---
+.p-benefits__body {
+  width: 100%;
+  background-color: #f2f8fc;
+}
+
+.p-benefits__body-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  >* {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.p-benefits__pattern {
+  z-index: 0;
+  line-height: 0;
+  align-self: start;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.p-benefits__body-inner {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: rem(20);
+  margin-top: rem(-26);
+}
+
+.p-benefits__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p-benefits__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: rem(40);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.p-benefits__visual {
+  width: 100%;
+  max-width: rem(340);
+  line-height: 0;
+}
+
+.p-benefits__illust-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

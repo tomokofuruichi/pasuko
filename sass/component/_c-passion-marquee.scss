@@ -1,0 +1,63 @@
+@use "../global"as *;
+
+
+.c-passion-marquee {
+  position: absolute;
+  bottom: rem(24);
+  left: 0;
+  right: 0;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: none;
+  transform: translateY(50%);
+}
+
+.c-passion-marquee__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.c-passion-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: c-passion-marquee-scroll 35s linear infinite;
+  will-change: transform;
+}
+
+.c-passion-marquee__chunk {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: rem(40);
+  padding-inline: rem(20);
+}
+
+.c-passion-marquee__img {
+  flex-shrink: 0;
+  display: block;
+  width: auto !important;
+  height: rem(48) !important;
+  max-width: none;
+  object-fit: contain;
+}
+
+@keyframes c-passion-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-passion-marquee__track {
+    animation: none;
+  }
+}

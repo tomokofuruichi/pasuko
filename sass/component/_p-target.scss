@@ -1,0 +1,134 @@
+@use "../global"as *;
+
+// ターゲット：背景オーバーレイ＋リスト（歯車 SVG / 区切りは img/target_bar.svg）
+.p-target {
+  width: 100%;
+}
+
+.p-target__stack {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  >* {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.p-target__bg {
+  z-index: 0;
+  line-height: 0;
+  align-self: start;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.p-target__inner {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  padding: rem(17) rem(20) rem(40);
+}
+
+.p-target__heading {
+  font-weight: 900;
+  font-size: rem(28);
+  line-height: 1.5;
+  color: $text-color;
+  font-feature-settings: "palt";
+  text-align: center;
+  margin-left: rem(96);
+  position: relative;
+
+  span {
+    font-size: rem(36);
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: rem(-6);
+    right: rem(6);
+    width: rem(32);
+    aspect-ratio: 33 / 29;
+    background-image: url("../img/target01.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    z-index: 2;
+  }
+}
+
+.p-target__list {
+  margin: rem(40) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p-target__item {
+  display: grid;
+  grid-template-columns: rem(18) 1fr;
+  column-gap: rem(6);
+  align-items: start;
+  padding-block: rem(10);
+
+  &:not(:last-child)::after {
+    content: "";
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 2px;
+    margin-top: rem(10);
+    background-image: url("../img/target_bar.svg");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+.p-target__icon {
+  display: block;
+  width: rem(18);
+  line-height: 0;
+  margin-top: rem(4);
+}
+
+.p-target__icon-img {
+  display: block;
+  width: rem(18);
+  height: rem(18);
+}
+
+.p-target__item-text {
+  margin: 0;
+  font-weight: 700;
+  font-size: rem(16);
+  line-height: 1.6;
+  color: $text-color;
+  font-feature-settings: "palt";
+
+}
+
+.p-target__bg-bottom {
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

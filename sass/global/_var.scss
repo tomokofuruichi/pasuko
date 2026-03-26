@@ -1,0 +1,44 @@
+// color
+// 背景グラデーションカラーは
+$cat-button: #FF7700;
+$text-color: #2345A6;
+$key-color: #FFEE00;
+// ヒーロー背景（画像読み込み前・端の見切れ用フォールバック）
+$p-hero-bg: #b8ecf8;
+// 「パスコの仲間になると」ブロック背景（Figmaと色コードを突合してください）
+$p-benefits-bg: #0a2342;
+
+// --- レイアウト・リキッド（数値の意味だけ押さえると整理しやすい）---
+// $sp-camp … スマホカンプの横幅（px）。375 デザインなら 375（= 100vw がこの幅のとき 16px 相当になるよう分母に使う）。
+// $breakpoint … 中央カラム（.l-main）の最大幅＝「これ以上は rem 基準も固定」する幅（px）。550。
+//   → ビューポートが $breakpoint 未満: html の font-size が 100vw に連動（リキッド）。
+//   → $breakpoint 以上: font-size は「550px 相当」で固定。左右は .l-bg だけ広がる。
+// コンポーネントの余白・サイズはすべて rem()（= 上記 html 基準の rem）で書く。
+
+$breakpoint: 550;
+$sp-camp: 375;
+
+$transition: opacity 0.3s ease-in-out,
+filter 0.3s ease-in-out;
+
+//=====================================
+//    関数
+//=====================================
+// カンプ上の px 想定値 → css の rem（1rem = html font-size）
+@function rem($arg) {
+  @return calc($arg / 16 * 1rem);
+}
+
+@function px($arg) {
+  @return calc($arg * 1px);
+}
+
+//=====================================
+//    ブレイクポイント
+//=====================================
+$breakpoints: ( //キー : 値
+  "sp": "screen and (max-width: #{$breakpoint - 1px})",
+  "pc": "(min-width: #{$breakpoint * 1px})",
+  "xl": "screen and (max-width: 1440px)",
+  "xxl": "screen and (min-width: 1441px)",
+) !default;

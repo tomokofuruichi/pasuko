@@ -1,0 +1,93 @@
+@use "../global"as *;
+
+// ヒーロー：`img/hero_bg.webp` を背面に重ね、前面にロゴ・タイトル画像・リード（FLOCSS: p-hero）
+// html のリキッド font-size に追従する rem 幅のみで統一し、背景と浮かせた画像が同じスケールで伸縮する
+.p-hero {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background-color: $p-hero-bg;
+
+  // foundation の img { height: 100% } などから外し、アスペクト比を保つ
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// 1列グリッドで背景とコンテンツを同一セルに重ねる
+// 行の高さは「背景画像の自然な縦幅」と「前面コンテンツ」の max になり、画像は見切れない
+.p-hero__stack {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  >* {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.p-hero__bg {
+  z-index: 0;
+  line-height: 0;
+  // 前面よりコンテンツが長いときも画像全体を残す（下に余白が出る場合あり）
+  align-self: start;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    vertical-align: bottom;
+    // 将来の上書きで cover 等にならないよう明示（全体表示）
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+
+.p-hero__inner {
+  position: relative;
+  // パッションマルquee(z-index:1)より手前＝ヒーロー文字が帯の上に乗る
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: rem(9) rem(13);
+  text-align: center;
+}
+
+.p-hero__brand {
+  align-self: flex-start;
+  margin: 0 0 rem(11);
+  line-height: 0;
+}
+
+.p-hero__logo {
+  display: block;
+  width: rem(220);
+  height: auto;
+}
+
+.p-hero__heading {
+  margin: 0 0 rem(19);
+  width: rem(271);
+  line-height: 0;
+}
+
+.p-hero__title-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.p-hero__lead {
+  margin: 0;
+  width: 100%;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: rem(16);
+  line-height: 1.5;
+  color: $text-color;
+  letter-spacing: 0.06em;
+}

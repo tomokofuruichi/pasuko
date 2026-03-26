@@ -1,0 +1,174 @@
+@use "sass:string";
+@use "../global"as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  // rem 基準（詳細は sass/global/_var.scss のコメント）
+  // 式: min( 100vw 比例 , #{$breakpoint}px 相当で打ち止め ) → 550 超では固定、未満だけリキッド
+  font-size: string.unquote("min(calc(16 / #{$sp-camp} * 100vw), calc(16 / #{$sp-camp} * #{$breakpoint}px))"
+  );
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background-color: #fff;
+  color: $text-color;
+  letter-spacing: 0.1em;
+}
+
+html,
+body {
+  height: 100dvh;
+  /* iOSでの高さズレを防ぐ */
+}
+
+main {
+  overflow-x: hidden;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+picture {
+  vertical-align: middle;
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+  transition: $transition;
+  color: inherit;
+
+  // PCやマウス操作ができるデバイスのみホバー適用
+  @media (any-hover: hover) {
+    &:hover {
+      opacity: 0.6;
+      filter: brightness(90%);
+    }
+  }
+
+  // タッチデバイス（スマホ・タブレット）ではホバーを無効化
+  @media (hover: none) {
+    &:hover {
+      opacity: 1;
+      filter: none;
+      cursor: default;
+    }
+  }
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  background: none;
+  border: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+a {
+  color: $text-color;
+}
+
+picture,
+img,
+a,
+span {
+  display: inline-block;
+}
+
+video,
+img,
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+
+// フェードイン
+// 下から
+.animated__fadeIn {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.8s ease, translate 0.8s ease;
+
+  &.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+// 右から
+.animated__fadeIn--right {
+  opacity: 0;
+  translate: 40px 0;
+  transition: opacity 0.8s ease, translate 0.8s ease;
+
+  &.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+// 左から
+.animated__fadeIn--left {
+  opacity: 0;
+  translate: -40px 0;
+  transition: opacity 0.8s ease, translate 0.8s ease;
+
+  &.js-show {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+// その場（フェードのみ）
+.animated__fadeIn--static {
+  opacity: 0;
+  transform: scale(0.95); // さらに小さく
+  transition: opacity 0.8s ease, transform 0.8s ease;
+
+  &.js-show {
+    opacity: 1;
+  }
+}
+
+// その場(発火速め)
+.animated__fadeIn--early {
+  opacity: 0;
+  transform: scale(0.95); // さらに小さく
+  transition: opacity 1s ease, transform 1s ease;
+
+  &.js-show {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 時間差出現
+.animated__fadeIn--stagger {
+  opacity: 0;
+  transform: translateY(40px); // 下から
+}
