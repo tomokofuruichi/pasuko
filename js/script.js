@@ -149,37 +149,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const success = form.querySelector('#contact-success');
   if (!email || !tel || !err) return;
 
-  const params = new URLSearchParams(window.location.search);
-  const contact = params.get('contact');
-
-  if (contact === 'ok') {
-    form.classList.remove('is-error');
-    form.classList.add('is-success');
-    err.textContent = '';
-    form.reset();
-    const path = window.location.pathname;
-    const hash = window.location.hash || '#contact-heading';
-    window.history.replaceState(null, '', `${path}${hash}`);
-  }
-
-  if (contact === 'err') {
-    form.classList.remove('is-success');
-    form.classList.add('is-error');
-    const reason = params.get('reason') || '';
-    const messages = {
-      required: 'メールアドレスまたは電話番号のどちらかを入力してください。',
-      email: 'メールアドレスの形式をご確認ください。',
-      tel: '電話番号の形式をご確認ください。',
-      name: 'お名前が長すぎます。',
-      send: '送信に失敗しました。時間をおいて再度お試しください。',
-      config: 'フォームの設定が完了していません。管理者にお問い合わせください。',
-    };
-    err.textContent = messages[reason] || '送信できませんでした。入力内容をご確認ください。';
-    const path = window.location.pathname;
-    const hash = window.location.hash || '#contact-heading';
-    window.history.replaceState(null, '', `${path}${hash}`);
-  }
-
   form.addEventListener('submit', (e) => {
     form.classList.remove('is-error', 'is-success');
     err.textContent = '';

@@ -85,6 +85,14 @@ $p-contact-submit: #15AF7B;
   font-weight: 700;
 }
 
+.p-contact__field-error {
+  margin: rem(6) 0 0;
+  font-weight: 700;
+  font-size: rem(12);
+  line-height: 1.45;
+  color: #ffb4b4;
+}
+
 .p-contact__input {
   box-sizing: border-box;
   display: block;
